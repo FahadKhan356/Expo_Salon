@@ -1,0 +1,214 @@
+/* ==========================================================================
+   EXPO SALON — RESPONSIVE STYLES (responsive.css)
+   Breakpoints: 1280px, 1024px, 768px, 480px, 375px
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .container,
+  .header-inner {
+    padding: 0 2rem;
+  }
+
+  .hero-grid {
+    gap: 2.75rem;
+  }
+
+  .booking-layout {
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-visual {
+    max-width: 580px;
+  }
+
+  .hero-floating-card {
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .categories-grid,
+  .team-grid,
+  .testimonials-grid,
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-preview-grid,
+  .gallery-masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-sidebar {
+    position: static;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .map-visual-card {
+    grid-template-columns: 1fr;
+  }
+
+  .map-details-pane {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .container,
+  .header-inner {
+    padding: 0 1.25rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .page-header {
+    padding-top: calc(var(--header-height) + 2.5rem);
+    padding-bottom: 2.75rem;
+  }
+
+  .header-actions .btn-header-book {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.72rem;
+  }
+
+  .header-actions .nav-appt-pill span.appt-lbl-text {
+    display: none;
+  }
+
+  .hero-meta-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .categories-grid,
+  .team-grid,
+  .testimonials-grid,
+  .benefits-grid,
+  .service-items-grid,
+  .appointments-grid,
+  .stylist-select-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-card,
+  .contact-form-card {
+    padding: 1.5rem;
+  }
+
+  .wizard-progress {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 0.85rem;
+  }
+
+  .timeslots-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gallery-card-caption {
+    opacity: 1;
+    padding: 1rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .gallery-preview-grid,
+  .gallery-masonry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeslots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .calendar-container {
+    padding: 1.15rem;
+  }
+
+  .cal-day {
+    font-size: 0.8rem;
+  }
+
+  .wizard-nav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .wizard-nav .btn {
+    width: 100%;
+  }
+
+  .appt-actions {
+    flex-direction: column;
+  }
+
+  .appt-actions .btn {
+    width: 100%;
+  }
+}
