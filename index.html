@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expo Salon — Neighborhood Hair, Nail & Beauty Salon in Austin, TX</title>
+  <meta name="description" content="Discover a welcoming salon experience at Expo Salon in North Austin, TX. Thoughtful haircuts, hair coloring, treatments, manicures, pedicures, and waxing.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Expo Salon Home">
+        <span class="brand-wordmark">EXPO SALON</span>
+        <span class="brand-sub">Austin, Texas</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="team.html" class="nav-link">Our Team</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="booking.html#my-appointments-section" class="nav-appt-pill" title="View Saved Demo Appointments">
+          <span class="appt-lbl-text">My Visits</span>
+          <span class="appt-count-badge js-appt-count" style="display:none;">0</span>
+        </a>
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-book">Book an Appointment</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link active">Home <span>→</span></a></li>
+      <li><a href="services.html" class="mobile-nav-link">Services <span>→</span></a></li>
+      <li><a href="team.html" class="mobile-nav-link">Our Team <span>→</span></a></li>
+      <li><a href="gallery.html" class="mobile-nav-link">Gallery <span>→</span></a></li>
+      <li><a href="contact.html" class="mobile-nav-link">Contact <span>→</span></a></li>
+      <li><a href="booking.html#my-appointments-section" class="mobile-nav-link">My Saved Visits <span>→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="booking.html" class="btn btn-primary" style="width:100%;">Book an Appointment</a>
+      <p style="font-size:0.8rem; color:var(--text-secondary); text-align:center;">
+        5555 N Lamar Blvd # C119, Austin, TX 78751 · <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a>
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow">5555 N Lamar Blvd # C119 · Austin, TX</span>
+            <h1 class="hero-title">
+              Beautiful Hair.<br>
+              Personal Care.<br>
+              <em>A Place That Feels Like Home.</em>
+            </h1>
+            <p class="hero-copy">
+              Discover a welcoming salon experience where personal care, beautiful results and a friendly atmosphere come together.
+            </p>
+            <div class="hero-cta-group">
+              <a href="booking.html" class="btn btn-primary">Book Your Visit</a>
+              <a href="services.html" class="btn btn-outline">Explore Our Services</a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Google Rating</span>
+                <span class="hero-meta-value">4.8 ★ (49 Reviews)</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Specialties</span>
+                <span class="hero-meta-value">Hair, Nails &amp; Brow Care</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Direct Line</span>
+                <span class="hero-meta-value"><a href="tel:+15124510127">+1 512-451-0127</a></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-image-frame">
+              <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85" alt="Stylist shaping and blow-drying hair inside a warm neighborhood salon">
+            </div>
+            <div class="hero-floating-card">
+              <div class="rating-row">
+                <span class="stars">★★★★★</span>
+                <span>4.8 / 5 in Austin</span>
+              </div>
+              <p>Warm neighborhood care for hair styling, color, manicures, pedicures, and waxing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Line Below Hero -->
+      <div class="trust-bar">
+        <div class="container trust-bar-inner">
+          <span>Locally loved • Personal service • Beauty made welcoming</span>
+          <span>North Loop / North Lamar · Austin, TX 78751</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTRODUCTION SECTION -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-images">
+            <div class="intro-img-main">
+              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80" alt="Bright, welcoming salon mirror stations">
+            </div>
+            <div class="intro-img-secondary">
+              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80" alt="Detailed hair styling and care">
+            </div>
+          </div>
+
+          <div class="intro-content">
+            <span class="eyebrow">Our Philosophy</span>
+            <h2 class="section-title">Beauty is <em>Personal.</em></h2>
+            <blockquote class="lead-quote">
+              "At Expo Salon, every visit is about more than a service. It's about feeling comfortable, cared for and confident when you leave."
+            </blockquote>
+            <p>
+              Located at 5555 N Lamar Blvd # C119 in Austin, Expo Salon brings together approachable professionalism and genuine neighborhood warmth. Whether you are stopping in for a quick trim, a fresh color update, or a relaxing manicure and pedicure, you are always greeted like a familiar friend.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; margin-top:2rem;">
+              <a href="services.html" class="btn btn-outline">Browse Full Service Menu</a>
+              <a href="team.html" class="link-arrow">Meet the Team →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES PREVIEW (6 CATEGORIES) -->
+    <section class="section bg-primary">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">What We Offer</span>
+            <h2 class="section-title">Thoughtful Care from <em>Head to Toe</em></h2>
+            <p class="section-subtitle">
+              Explore our six core service areas. Select any category to view illustrative demo services, durations, and pricing.
+            </p>
+          </div>
+          <a href="services.html" class="btn btn-outline">View All Services</a>
+        </div>
+
+        <div class="categories-grid">
+          <!-- 1. Haircuts & Styling -->
+          <article class="category-card">
+            <a href="services.html?category=haircuts-styling" class="category-img-wrap">
+              <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" alt="Haircuts and Styling">
+            </a>
+            <div class="category-body">
+              <span class="category-num">01 / HAIR</span>
+              <h3 class="category-title">Haircuts &amp; Styling</h3>
+              <p class="category-desc">Tailored women's and men's haircuts, clean maintenance trims, and signature round-brush blowouts.</p>
+              <div>
+                <a href="services.html?category=haircuts-styling" class="link-arrow">View details →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Hair Coloring -->
+          <article class="category-card">
+            <a href="services.html?category=hair-coloring" class="category-img-wrap">
+              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Hair Coloring">
+            </a>
+            <div class="category-body">
+              <span class="category-num">02 / COLOR</span>
+              <h3 class="category-title">Hair Coloring</h3>
+              <p class="category-desc">Full hair color, seamless root touch-ups, dimensional highlights, and personalized shade consultations.</p>
+              <div>
+                <a href="services.html?category=hair-coloring" class="link-arrow">View details →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Hair Treatments -->
+          <article class="category-card">
+            <a href="services.html?category=hair-treatments" class="category-img-wrap">
+              <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="Hair Treatments">
+            </a>
+            <div class="category-body">
+              <span class="category-num">03 / RESTORE</span>
+              <h3 class="category-title">Hair Treatments</h3>
+              <p class="category-desc">Deep conditioning masks, bond-building Olaplex care, and intensive hair repair treatments for lasting softness.</p>
+              <div>
+                <a href="services.html?category=hair-treatments" class="link-arrow">View details →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Manicure -->
+          <article class="category-card">
+            <a href="services.html?category=nail-services&highlight=manicure" class="category-img-wrap">
+              <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" alt="Manicure Services">
+            </a>
+            <div class="category-body">
+              <span class="category-num">04 / HANDS</span>
+              <h3 class="category-title">Manicure</h3>
+              <p class="category-desc">Attentive nail shaping, gentle cuticle detailing, relaxing hand massage, and clean polish application.</p>
+              <div>
+                <a href="services.html?category=nail-services&highlight=manicure" class="link-arrow">View details →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Pedicure -->
+          <article class="category-card">
+            <a href="services.html?category=nail-services&highlight=pedicure" class="category-img-wrap">
+              <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80" alt="Pedicure Services">
+            </a>
+            <div class="category-body">
+              <span class="category-num">05 / FEET</span>
+              <h3 class="category-title">Pedicure</h3>
+              <p class="category-desc">Classic and long-wear gel pedicures featuring warm soaks, exfoliation, and soothing lower-leg care.</p>
+              <div>
+                <a href="services.html?category=nail-services&highlight=pedicure" class="link-arrow">View details →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Eyebrow Waxing -->
+          <article class="category-card">
+            <a href="services.html?category=waxing-grooming" class="category-img-wrap">
+              <img src="https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=800&q=80" alt="Eyebrow Waxing">
+            </a>
+            <div class="category-body">
+              <span class="category-num">06 / GROOMING</span>
+              <h3 class="category-title">Eyebrow Waxing</h3>
+              <p class="category-desc">Quick, gentle brow shaping and cleanup that frames your features with a clean, natural finish.</p>
+              <div>
+                <a href="services.html?category=waxing-grooming" class="link-arrow">View details →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHY CHOOSE US -->
+    <section class="section bg-secondary">
+      <div class="container">
+        <div style="max-width: 600px;">
+          <span class="eyebrow">Why Expo Salon</span>
+          <h2 class="section-title">A Little More <em>Personal.</em></h2>
+          <p class="section-subtitle">
+            We believe beauty care should feel approachable, unpretentious, and tailored to you.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"></path>
+              </svg>
+            </div>
+            <h3 class="benefit-title">A Welcoming Atmosphere</h3>
+            <p class="benefit-text">
+              No intimidating attitudes or rush. Step into a warm, neighborly Austin space where every guest is treated with kindness and respect.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20c0-3.87 3.13-7 7-7s7 3.13 7 7"></path>
+              </svg>
+            </div>
+            <h3 class="benefit-title">Personalized Attention</h3>
+            <p class="benefit-text">
+              We take time to listen first—offering honest recommendations that fit your hair texture, lifestyle, and comfort level.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+              </svg>
+            </div>
+            <h3 class="benefit-title">Beauty Services in One Place</h3>
+            <p class="benefit-text">
+              Enjoy hair cutting, coloring, conditioning treatments, manicures, pedicures, and eyebrow waxing under one convenient roof.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TEAM PREVIEW -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Friendly Faces</span>
+            <h2 class="section-title">Meet Our <em>Team</em></h2>
+            <p class="section-subtitle">
+              Provisional sample profiles illustrating how visitors can browse specialists and preselect a stylist when booking.
+            </p>
+          </div>
+          <a href="team.html" class="btn btn-outline">View Team Page</a>
+        </div>
+
+        <div class="team-grid">
+          <!-- Mickey -->
+          <article class="team-card">
+            <div class="team-portrait">
+              <span class="sample-tag">Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80" alt="Mickey — Hair Stylist Sample Profile">
+            </div>
+            <div class="team-body">
+              <span class="team-role">Hair Stylist</span>
+              <h3 class="team-name">Mickey</h3>
+              <p class="team-bio">
+                Focused on approachable, easy-to-maintain haircuts, dimensional highlights, and restorative treatments tailored to your everyday style.
+              </p>
+              <div class="specialty-pills">
+                <span class="specialty-pill">Haircuts &amp; Styling</span>
+                <span class="specialty-pill">Hair Coloring</span>
+                <span class="specialty-pill">Treatments</span>
+              </div>
+              <a href="booking.html?stylist=mickey" class="btn btn-outline btn-sm" style="width:100%;">Book with Mickey</a>
+            </div>
+          </article>
+
+          <!-- Lily -->
+          <article class="team-card">
+            <div class="team-portrait">
+              <span class="sample-tag">Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" alt="Lily — Nail Care Specialist Sample Profile">
+            </div>
+            <div class="team-body">
+              <span class="team-role">Nail Care Specialist</span>
+              <h3 class="team-name">Lily</h3>
+              <p class="team-bio">
+                Dedicated to attentive manicures, classic and gel pedicures, and gentle eyebrow waxing in a calm, welcoming atmosphere.
+              </p>
+              <div class="specialty-pills">
+                <span class="specialty-pill">Manicure</span>
+                <span class="specialty-pill">Pedicure &amp; Gel</span>
+                <span class="specialty-pill">Eyebrow Waxing</span>
+              </div>
+              <a href="booking.html?stylist=lily" class="btn btn-outline btn-sm" style="width:100%;">Book with Lily</a>
+            </div>
+          </article>
+
+          <!-- Vivian -->
+          <article class="team-card">
+            <div class="team-portrait">
+              <span class="sample-tag">Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" alt="Vivian — Hair Stylist Sample Profile">
+            </div>
+            <div class="team-body">
+              <span class="team-role">Hair Stylist</span>
+              <h3 class="team-name">Vivian</h3>
+              <p class="team-bio">
+                Passionate about thoughtful consultations, smooth blowouts, and personalized color maintenance that leaves guests feeling refreshed.
+              </p>
+              <div class="specialty-pills">
+                <span class="specialty-pill">Haircuts &amp; Blowouts</span>
+                <span class="specialty-pill">Root Touch-Up</span>
+                <span class="specialty-pill">Conditioning</span>
+              </div>
+              <a href="booking.html?stylist=vivian" class="btn btn-outline btn-sm" style="width:100%;">Book with Vivian</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GALLERY PREVIEW (INSPIRED BY EDITORIAL MIRROR GRID) -->
+    <section class="section bg-primary">
+      <div class="container">
+        <div class="editorial-gallery-header">
+          <span class="eyebrow center">Inside the Salon</span>
+          <h2 class="section-title">See the Magic Behind the <em>Mirror</em></h2>
+          <p class="section-subtitle">
+            Explore snapshots of healthy hair, fresh cuts, dimensional color, and nail care crafted in our laid-back neighborhood space.
+          </p>
+        </div>
+
+        <div class="gallery-preview-grid">
+          <a href="gallery.html" class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Soft waves and salon styling">
+            <div class="gallery-card-caption">
+              <span class="gallery-card-cat">Hair Styling</span>
+              <span class="gallery-card-title">Soft Layered Waves &amp; Blowout</span>
+            </div>
+          </a>
+          <a href="gallery.html" class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80" alt="Warm dimensional hair color">
+            <div class="gallery-card-caption">
+              <span class="gallery-card-cat">Hair Color</span>
+              <span class="gallery-card-title">Warm Dimensional Color</span>
+            </div>
+          </a>
+          <a href="gallery.html" class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80" alt="Bright salon mirrors and chairs">
+            <div class="gallery-card-caption">
+              <span class="gallery-card-cat">Salon Interior</span>
+              <span class="gallery-card-title">Bright Neighborhood Styling Stations</span>
+            </div>
+          </a>
+          <a href="gallery.html" class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80" alt="Sunlit highlights and healthy shine">
+            <div class="gallery-card-caption">
+              <span class="gallery-card-cat">Highlights</span>
+              <span class="gallery-card-title">Sunlit Honey Highlights</span>
+            </div>
+          </a>
+          <a href="gallery.html" class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80" alt="Clean manicure nail care">
+            <div class="gallery-card-caption">
+              <span class="gallery-card-cat">Nails</span>
+              <span class="gallery-card-title">Classic &amp; Gel Nail Care</span>
+            </div>
+          </a>
+          <a href="gallery.html" class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=900&q=80" alt="Warm salon interior mirror view">
+            <div class="gallery-card-caption">
+              <span class="gallery-card-cat">Atmosphere</span>
+              <span class="gallery-card-title">Welcoming Salon Environment</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="text-align:center; margin-top:2.75rem;">
+          <a href="gallery.html" class="btn btn-primary">Explore Our Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TESTIMONIALS (ILLUSTRATIVE DEMO TESTIMONIALS) -->
+    <section class="section bg-secondary">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Guest Impressions</span>
+            <h2 class="section-title">Kind Words &amp; <em>Warm Visits</em></h2>
+            <p class="section-subtitle">
+              Sample testimonial cards illustrating how client feedback can be highlighted on the website. (Rated 4.8/5 across 49 Google reviews).
+            </p>
+          </div>
+          <span class="demo-badge">Illustrative Demo Testimonials</span>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "A warm, relaxed neighborhood space where you never feel rushed. My haircut and blowout looked effortless and held their shape beautifully."
+              </p>
+            </div>
+            <div class="testimonial-footer">
+              <span class="testimonial-author">Sample Guest — Haircut &amp; Styling</span>
+              <span class="testimonial-tag">Demo Sample</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "Having both attentive hair care and a genuinely careful gel pedicure in one friendly spot makes self-care days so simple and comfortable."
+              </p>
+            </div>
+            <div class="testimonial-footer">
+              <span class="testimonial-author">Sample Guest — Nail Care</span>
+              <span class="testimonial-tag">Demo Sample</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                "Thoughtful consultation before coloring and honest advice about what would keep my hair healthiest. Friendly, welcoming atmosphere every visit."
+              </p>
+            </div>
+            <div class="testimonial-footer">
+              <span class="testimonial-author">Sample Guest — Color &amp; Treatment</span>
+              <span class="testimonial-tag">Demo Sample</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CTA -->
+    <section class="cta-banner">
+      <div class="container cta-banner-inner">
+        <span class="eyebrow center">We Look Forward to Welcoming You</span>
+        <h2 class="section-title">Your Next Visit Starts <em>Here.</em></h2>
+        <p>
+          Experience how effortless scheduling your next haircut, color, manicure, or pedicure can be with our interactive appointment booking demo.
+        </p>
+        <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+          <a href="booking.html" class="btn btn-accent">Book an Appointment</a>
+          <a href="contact.html" class="btn btn-outline-light">Get Directions &amp; Contact</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. GLOBAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>EXPO SALON</h3>
+          <p>
+            A welcoming neighborhood beauty salon in North Austin offering thoughtful hair, nail, and waxing care.
+          </p>
+          <p style="margin-bottom:0.35rem;"><strong style="color:var(--bg-primary);">Address:</strong><br>5555 N Lamar Blvd # C119,<br>Austin, TX 78751, USA</p>
+          <p><strong style="color:var(--bg-primary);">Phone:</strong> <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="gallery.html">Visual Gallery</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html?category=haircuts-styling">Haircuts &amp; Styling</a></li>
+            <li><a href="services.html?category=hair-coloring">Hair Coloring</a></li>
+            <li><a href="services.html?category=hair-treatments">Hair Treatments</a></li>
+            <li><a href="services.html?category=nail-services">Manicure &amp; Pedicure</a></li>
+            <li><a href="services.html?category=waxing-grooming">Eyebrow Waxing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Demo Hours &amp; Social</h4>
+          <ul class="footer-links">
+            <li>Mon – Fri: 10:00 AM – 6:00 PM</li>
+            <li>Saturday: 10:00 AM – 4:00 PM</li>
+            <li>Sunday: Closed</li>
+            <li style="font-size:0.74rem; color:rgba(248,246,241,0.45); margin-top:0.25rem;">*Hours &amp; prices are illustrative demo information</li>
+            <li style="margin-top:0.65rem;">
+              <a href="#facebook-placeholder" onclick="event.preventDefault(); showToast('Facebook page placeholder for Expo Salon presentation demo.');" style="color:var(--accent);">
+                Facebook — Expo Salon ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Expo Salon · 5555 N Lamar Blvd # C119, Austin, TX 78751. Client Presentation Demo.</span>
+        <span>Illustrative service prices, team profiles &amp; schedules for demonstration purposes only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

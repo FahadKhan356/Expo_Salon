@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Location — Expo Salon | Austin, TX</title>
+  <meta name="description" content="Visit Expo Salon at 5555 N Lamar Blvd # C119, Austin, TX 78751 or call +1 512-451-0127.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Expo Salon Home">
+        <span class="brand-wordmark">EXPO SALON</span>
+        <span class="brand-sub">Austin, Texas</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="team.html" class="nav-link">Our Team</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="booking.html#my-appointments-section" class="nav-appt-pill" title="View Saved Demo Appointments">
+          <span class="appt-lbl-text">My Visits</span>
+          <span class="appt-count-badge js-appt-count" style="display:none;">0</span>
+        </a>
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-book">Book an Appointment</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link">Home <span>→</span></a></li>
+      <li><a href="services.html" class="mobile-nav-link">Services <span>→</span></a></li>
+      <li><a href="team.html" class="mobile-nav-link">Our Team <span>→</span></a></li>
+      <li><a href="gallery.html" class="mobile-nav-link">Gallery <span>→</span></a></li>
+      <li><a href="contact.html" class="mobile-nav-link active">Contact <span>→</span></a></li>
+      <li><a href="booking.html#my-appointments-section" class="mobile-nav-link">My Saved Visits <span>→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="booking.html" class="btn btn-primary" style="width:100%;">Book an Appointment</a>
+      <p style="font-size:0.8rem; color:var(--text-secondary); text-align:center;">
+        5555 N Lamar Blvd # C119, Austin, TX 78751 · <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a>
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header-inner">
+          <span class="eyebrow">Get in Touch</span>
+          <h1 class="page-title">Visit Expo Salon</h1>
+          <p class="page-lead">
+            Conveniently located on North Lamar Boulevard in Austin. Reach out by phone, get directions, or send us a message below.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT DETAILS & FORM -->
+    <section class="section bg-primary">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Left Column: Business Information -->
+          <div>
+            <span class="eyebrow">Salon Details</span>
+            <h2 class="section-title">We'd Love to <em>Welcome You</em></h2>
+            <p class="section-subtitle">
+              Whether you have a question about a hair service, nail care, or availability, our friendly neighborhood team is happy to help.
+            </p>
+
+            <div class="contact-info-list">
+              <div class="contact-info-block">
+                <h3>Address</h3>
+                <p>
+                  <strong style="color:var(--text-primary);">Expo Salon</strong><br>
+                  5555 N Lamar Blvd # C119<br>
+                  Austin, TX 78751, United States
+                </p>
+                <div style="margin-top:0.85rem;">
+                  <a href="https://www.google.com/maps/search/?api=1&query=Expo+Salon+5555+N+Lamar+Blvd+C119+Austin+TX+78751" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                    Open in Google Maps →
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-info-block">
+                <h3>Phone</h3>
+                <p>Call directly to speak with the salon:</p>
+                <p style="margin-top:0.35rem;">
+                  <a href="tel:+15124510127" style="font-family:var(--font-heading); font-size:1.75rem; color:var(--text-primary);">
+                    +1 512-451-0127
+                  </a>
+                </p>
+              </div>
+
+              <div class="contact-info-block">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
+                  <h3 style="margin-bottom:0;">Business Hours</h3>
+                  <span class="demo-badge">Illustrative Demo Hours</span>
+                </div>
+                <table class="hours-table" aria-label="Illustrative Salon Hours">
+                  <tbody>
+                    <tr>
+                      <td>Monday – Friday</td>
+                      <td>10:00 AM – 6:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td>Saturday</td>
+                      <td>10:00 AM – 4:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td>Sunday</td>
+                      <td>Closed</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p style="font-size:0.75rem; margin-top:0.6rem;">
+                  *Opening hours shown above are illustrative for this demo and subject to confirmation.
+                </p>
+              </div>
+
+              <div class="contact-info-block" style="border-bottom:none; padding-bottom:0;">
+                <h3>Social &amp; Community</h3>
+                <p>Connect with Expo Salon online:</p>
+                <div style="margin-top:0.65rem;">
+                  <a href="#facebook-placeholder" onclick="event.preventDefault(); showToast('Facebook page placeholder for Expo Salon presentation demo.');" class="link-arrow">
+                    Facebook — Expo Salon (Placeholder) →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Simulated Contact Form -->
+          <div class="contact-form-card">
+            <span class="eyebrow">Send a Message</span>
+            <h2 style="font-size:2rem; margin-bottom:0.4rem;">General Inquiry</h2>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1.75rem;">
+              Have a question before your visit? Fill out the form below to test the demo inquiry experience.
+            </p>
+
+            <form id="expoContactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="form-label" for="contactName">Your Name *</label>
+                  <input type="text" id="contactName" class="form-control" placeholder="Full Name" required>
+                  <span class="field-error" id="errContactName">Please enter your name (at least 2 characters).</span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label class="form-label" for="contactEmail">Email Address *</label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required>
+                  <span class="field-error" id="errContactEmail">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label class="form-label" for="contactSubject">Subject *</label>
+                  <input type="text" id="contactSubject" class="form-control" placeholder="e.g., Question about Hair Coloring or Nail Services" required>
+                  <span class="field-error" id="errContactSubject">Please enter a subject for your message.</span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label class="form-label" for="contactMessage">Message *</label>
+                  <textarea id="contactMessage" class="form-control" rows="5" placeholder="How can we help you today?" required></textarea>
+                  <span class="field-error" id="errContactMessage">Please enter a message (at least 10 characters).</span>
+                </div>
+              </div>
+
+              <div style="margin-top:1.5rem;">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+              </div>
+              <p style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.85rem; text-align:center;">
+                Simulated frontend demo form — no external email is transmitted.
+              </p>
+            </form>
+
+            <!-- Success State (Hidden initially) -->
+            <div id="contactSuccessState" style="display:none; text-align:center; padding:2rem 0;">
+              <div class="success-check">✓</div>
+              <span class="eyebrow center">Simulated Submission</span>
+              <h3 style="font-size:1.85rem; margin-bottom:0.5rem;">Thank You, <span id="contactSuccessName">Guest</span>!</h3>
+              <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:1.75rem;">
+                Your demo inquiry has been recorded in the interface. For immediate scheduling, you can also test our interactive appointment wizard.
+              </p>
+              <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="resetContactFormBtn">Send Another Message</button>
+                <a href="booking.html" class="btn btn-primary btn-sm">Book an Appointment</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAP SECTION -->
+        <div class="map-frame-wrap">
+          <div class="map-visual-card">
+            <div class="map-details-pane">
+              <span class="eyebrow">North Austin / North Loop</span>
+              <h3 style="font-size:1.85rem; margin-bottom:0.65rem;">Easy to Find on North Lamar</h3>
+              <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.35rem;">
+                Expo Salon is located at <strong>5555 N Lamar Blvd # C119, Austin, TX 78751</strong>, offering convenient plaza parking and easy access from Central and North Austin.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+                <a href="https://www.google.com/maps/search/?api=1&query=Expo+Salon+5555+N+Lamar+Blvd+C119+Austin+TX+78751" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  Get Google Maps Directions ↗
+                </a>
+                <a href="tel:+15124510127" class="btn btn-outline btn-sm">
+                  Call +1 512-451-0127
+                </a>
+              </div>
+            </div>
+
+            <div class="map-embed-pane">
+              <iframe
+                title="Map showing 5555 N Lamar Blvd # C119, Austin, TX 78751"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-97.7340%2C30.3180%2C-97.7210%2C30.3260&amp;layer=mapnik&amp;marker=30.3222%2C-97.7275">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>EXPO SALON</h3>
+          <p>
+            A welcoming neighborhood beauty salon in North Austin offering thoughtful hair, nail, and waxing care.
+          </p>
+          <p style="margin-bottom:0.35rem;"><strong style="color:var(--bg-primary);">Address:</strong><br>5555 N Lamar Blvd # C119,<br>Austin, TX 78751, USA</p>
+          <p><strong style="color:var(--bg-primary);">Phone:</strong> <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="gallery.html">Visual Gallery</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html?category=haircuts-styling">Haircuts &amp; Styling</a></li>
+            <li><a href="services.html?category=hair-coloring">Hair Coloring</a></li>
+            <li><a href="services.html?category=hair-treatments">Hair Treatments</a></li>
+            <li><a href="services.html?category=nail-services">Manicure &amp; Pedicure</a></li>
+            <li><a href="services.html?category=waxing-grooming">Eyebrow Waxing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Demo Hours &amp; Social</h4>
+          <ul class="footer-links">
+            <li>Mon – Fri: 10:00 AM – 6:00 PM</li>
+            <li>Saturday: 10:00 AM – 4:00 PM</li>
+            <li>Sunday: Closed</li>
+            <li style="font-size:0.74rem; color:rgba(248,246,241,0.45); margin-top:0.25rem;">*Hours &amp; prices are illustrative demo information</li>
+            <li style="margin-top:0.65rem;">
+              <a href="#facebook-placeholder" onclick="event.preventDefault(); showToast('Facebook page placeholder for Expo Salon presentation demo.');" style="color:var(--accent);">
+                Facebook — Expo Salon ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Expo Salon · 5555 N Lamar Blvd # C119, Austin, TX 78751. Client Presentation Demo.</span>
+        <span>Illustrative service prices, team profiles &amp; schedules for demonstration purposes only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

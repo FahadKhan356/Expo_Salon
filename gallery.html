@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Expo Salon | Austin, TX</title>
+  <meta name="description" content="Browse haircuts, hair color, styling, nail care, and salon interior inspiration from the Expo Salon presentation demo.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Expo Salon Home">
+        <span class="brand-wordmark">EXPO SALON</span>
+        <span class="brand-sub">Austin, Texas</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="team.html" class="nav-link">Our Team</a></li>
+          <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="booking.html#my-appointments-section" class="nav-appt-pill" title="View Saved Demo Appointments">
+          <span class="appt-lbl-text">My Visits</span>
+          <span class="appt-count-badge js-appt-count" style="display:none;">0</span>
+        </a>
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-book">Book an Appointment</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link">Home <span>→</span></a></li>
+      <li><a href="services.html" class="mobile-nav-link">Services <span>→</span></a></li>
+      <li><a href="team.html" class="mobile-nav-link">Our Team <span>→</span></a></li>
+      <li><a href="gallery.html" class="mobile-nav-link active">Gallery <span>→</span></a></li>
+      <li><a href="contact.html" class="mobile-nav-link">Contact <span>→</span></a></li>
+      <li><a href="booking.html#my-appointments-section" class="mobile-nav-link">My Saved Visits <span>→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="booking.html" class="btn btn-primary" style="width:100%;">Book an Appointment</a>
+      <p style="font-size:0.8rem; color:var(--text-secondary); text-align:center;">
+        5555 N Lamar Blvd # C119, Austin, TX 78751 · <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a>
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header-inner">
+          <span class="eyebrow">Visual Lookbook</span>
+          <h1 class="page-title">See the Magic Behind the Mirror</h1>
+          <p class="page-lead">
+            Explore diverse styles, healthy color, attentive nail care, and our welcoming neighborhood salon atmosphere. Click any photograph to inspect in full-screen lightbox view.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="section bg-primary">
+      <div class="container">
+        <div class="demo-notice-bar">
+          <span>ⓘ</span>
+          <span>
+            <strong>Curated Demo Lookbook:</strong> Photographs below are curated editorial salon imagery illustrating how Expo Salon can showcase haircuts, color, styling, nail work, and salon interiors.
+          </span>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar" id="galleryFilterBar" role="tablist" aria-label="Gallery Categories">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="haircuts">Haircuts</button>
+          <button type="button" class="filter-btn" data-filter="hair-color">Hair Color</button>
+          <button type="button" class="filter-btn" data-filter="hair-styling">Hair Styling</button>
+          <button type="button" class="filter-btn" data-filter="nails">Nails</button>
+          <button type="button" class="filter-btn" data-filter="salon-interior">Salon Interior</button>
+        </div>
+
+        <!-- Gallery Grid (populated by gallery.js) -->
+        <div class="gallery-masonry-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox-modal" id="galleryLightbox" aria-hidden="true" role="dialog" aria-label="Image Lightbox">
+      <div class="lightbox-dialog">
+        <button type="button" class="lb-close-top js-lb-close" aria-label="Close Lightbox">Close ✕</button>
+        <div class="lightbox-img-wrap">
+          <img id="lbImage" src="" alt="">
+        </div>
+        <div class="lightbox-caption-bar">
+          <div class="lightbox-meta">
+            <span id="lbCategory">Category</span>
+            <h3 id="lbTitle">Image Title</h3>
+          </div>
+          <div class="lightbox-controls">
+            <span id="lbCounter" style="font-size:0.78rem; color:rgba(248,246,241,0.65); margin-right:0.5rem;">1 / 12</span>
+            <button type="button" class="lb-btn" id="lbPrevBtn" aria-label="Previous Image">← Prev</button>
+            <button type="button" class="lb-btn" id="lbNextBtn" aria-label="Next Image">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <section class="cta-banner">
+      <div class="container cta-banner-inner">
+        <span class="eyebrow center">Inspired by a Look?</span>
+        <h2 class="section-title">Your Next Visit Starts <em>Here.</em></h2>
+        <p>
+          Book a haircut, color consultation, blowout, manicure, or pedicure with our interactive scheduling experience.
+        </p>
+        <a href="booking.html" class="btn btn-accent">Book an Appointment</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>EXPO SALON</h3>
+          <p>
+            A welcoming neighborhood beauty salon in North Austin offering thoughtful hair, nail, and waxing care.
+          </p>
+          <p style="margin-bottom:0.35rem;"><strong style="color:var(--bg-primary);">Address:</strong><br>5555 N Lamar Blvd # C119,<br>Austin, TX 78751, USA</p>
+          <p><strong style="color:var(--bg-primary);">Phone:</strong> <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="gallery.html">Visual Gallery</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html?category=haircuts-styling">Haircuts &amp; Styling</a></li>
+            <li><a href="services.html?category=hair-coloring">Hair Coloring</a></li>
+            <li><a href="services.html?category=hair-treatments">Hair Treatments</a></li>
+            <li><a href="services.html?category=nail-services">Manicure &amp; Pedicure</a></li>
+            <li><a href="services.html?category=waxing-grooming">Eyebrow Waxing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Demo Hours &amp; Social</h4>
+          <ul class="footer-links">
+            <li>Mon – Fri: 10:00 AM – 6:00 PM</li>
+            <li>Saturday: 10:00 AM – 4:00 PM</li>
+            <li>Sunday: Closed</li>
+            <li style="font-size:0.74rem; color:rgba(248,246,241,0.45); margin-top:0.25rem;">*Hours &amp; prices are illustrative demo information</li>
+            <li style="margin-top:0.65rem;">
+              <a href="#facebook-placeholder" onclick="event.preventDefault(); showToast('Facebook page placeholder for Expo Salon presentation demo.');" style="color:var(--accent);">
+                Facebook — Expo Salon ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Expo Salon · 5555 N Lamar Blvd # C119, Austin, TX 78751. Client Presentation Demo.</span>
+        <span>Illustrative service prices, team profiles &amp; schedules for demonstration purposes only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

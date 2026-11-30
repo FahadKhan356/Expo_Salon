@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment — Expo Salon | Austin, TX</title>
+  <meta name="description" content="Schedule your next haircut, color, manicure, pedicure, or waxing service at Expo Salon in Austin, TX with our interactive booking demo.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Expo Salon Home">
+        <span class="brand-wordmark">EXPO SALON</span>
+        <span class="brand-sub">Austin, Texas</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="team.html" class="nav-link">Our Team</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#my-appointments-section" class="nav-appt-pill" title="View Saved Demo Appointments">
+          <span class="appt-lbl-text">My Visits</span>
+          <span class="appt-count-badge js-appt-count" style="display:none;">0</span>
+        </a>
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-book">Book an Appointment</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link">Home <span>→</span></a></li>
+      <li><a href="services.html" class="mobile-nav-link">Services <span>→</span></a></li>
+      <li><a href="team.html" class="mobile-nav-link">Our Team <span>→</span></a></li>
+      <li><a href="gallery.html" class="mobile-nav-link">Gallery <span>→</span></a></li>
+      <li><a href="contact.html" class="mobile-nav-link">Contact <span>→</span></a></li>
+      <li><a href="#my-appointments-section" class="mobile-nav-link">My Saved Visits <span>→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="booking.html" class="btn btn-primary" style="width:100%;">Book an Appointment</a>
+      <p style="font-size:0.8rem; color:var(--text-secondary); text-align:center;">
+        5555 N Lamar Blvd # C119, Austin, TX 78751 · <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a>
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header-inner">
+          <span class="eyebrow">Online Reservation Demo</span>
+          <h1 class="page-title">Book Your Next Appointment</h1>
+          <p class="page-lead">
+            Choose your service(s), preferred professional, date, and time below. Your demo reservation is saved in your browser so you can test rescheduling and cancellation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BOOKING WIZARD SECTION -->
+    <section class="section bg-primary">
+      <div class="container">
+        <div class="demo-notice-bar no-print">
+          <span>ⓘ</span>
+          <span>
+            <strong>Interactive Presentation Demo:</strong> This multi-step booking flow simulates online scheduling using browser LocalStorage. All service prices, stylist schedules, and opening hours are illustrative demo data.
+          </span>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Left: Multi-Step Wizard Card -->
+          <div class="wizard-card" id="bookingWizardRoot"></div>
+
+          <!-- Right: Sticky Live Summary Sidebar -->
+          <aside class="booking-sidebar" id="bookingSummaryRoot"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY APPOINTMENTS SECTION (LOCALSTORAGE PERSISTENCE) -->
+    <section class="section bg-secondary" id="my-appointments-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Session Persistence</span>
+            <h2 class="section-title">My Saved <em>Appointments</em></h2>
+            <p class="section-subtitle">
+              Appointments booked in this browser session are stored in LocalStorage. You can reschedule an existing visit or cancel it to free up the time slot.
+            </p>
+          </div>
+          <span class="demo-badge">Browser LocalStorage</span>
+        </div>
+
+        <div class="appointments-grid" id="myAppointmentsList"></div>
+      </div>
+    </section>
+
+    <!-- CANCEL CONFIRMATION MODAL -->
+    <div class="confirm-modal-backdrop" id="cancelConfirmModal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+      <div class="confirm-modal">
+        <span class="eyebrow">Confirm Cancellation</span>
+        <h3 id="cancelModalTitle">Cancel Demo Appointment?</h3>
+        <p>
+          Are you sure you want to cancel appointment <strong id="cancelModalRef"></strong>? This will remove it from your browser session and release the reserved time slot.
+        </p>
+        <div class="confirm-modal-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="closeCancelModalBtn">Keep Appointment</button>
+          <button type="button" class="btn btn-primary btn-sm" id="confirmCancelApptBtn" style="background-color: var(--error); border-color: var(--error);">
+            Yes, Cancel Visit
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>EXPO SALON</h3>
+          <p>
+            A welcoming neighborhood beauty salon in North Austin offering thoughtful hair, nail, and waxing care.
+          </p>
+          <p style="margin-bottom:0.35rem;"><strong style="color:var(--bg-primary);">Address:</strong><br>5555 N Lamar Blvd # C119,<br>Austin, TX 78751, USA</p>
+          <p><strong style="color:var(--bg-primary);">Phone:</strong> <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="gallery.html">Visual Gallery</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html?category=haircuts-styling">Haircuts &amp; Styling</a></li>
+            <li><a href="services.html?category=hair-coloring">Hair Coloring</a></li>
+            <li><a href="services.html?category=hair-treatments">Hair Treatments</a></li>
+            <li><a href="services.html?category=nail-services">Manicure &amp; Pedicure</a></li>
+            <li><a href="services.html?category=waxing-grooming">Eyebrow Waxing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Demo Hours &amp; Social</h4>
+          <ul class="footer-links">
+            <li>Mon – Fri: 10:00 AM – 6:00 PM</li>
+            <li>Saturday: 10:00 AM – 4:00 PM</li>
+            <li>Sunday: Closed</li>
+            <li style="font-size:0.74rem; color:rgba(248,246,241,0.45); margin-top:0.25rem;">*Hours &amp; prices are illustrative demo information</li>
+            <li style="margin-top:0.65rem;">
+              <a href="#facebook-placeholder" onclick="event.preventDefault(); showToast('Facebook page placeholder for Expo Salon presentation demo.');" style="color:var(--accent);">
+                Facebook — Expo Salon ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Expo Salon · 5555 N Lamar Blvd # C119, Austin, TX 78751. Client Presentation Demo.</span>
+        <span>Illustrative service prices, team profiles &amp; schedules for demonstration purposes only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

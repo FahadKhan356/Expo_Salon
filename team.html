@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team — Expo Salon | Austin, TX</title>
+  <meta name="description" content="Meet the sample stylist and nail care profiles for the Expo Salon website presentation demo in Austin, TX.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Expo Salon Home">
+        <span class="brand-wordmark">EXPO SALON</span>
+        <span class="brand-sub">Austin, Texas</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="team.html" class="nav-link active">Our Team</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="booking.html#my-appointments-section" class="nav-appt-pill" title="View Saved Demo Appointments">
+          <span class="appt-lbl-text">My Visits</span>
+          <span class="appt-count-badge js-appt-count" style="display:none;">0</span>
+        </a>
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-book">Book an Appointment</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link">Home <span>→</span></a></li>
+      <li><a href="services.html" class="mobile-nav-link">Services <span>→</span></a></li>
+      <li><a href="team.html" class="mobile-nav-link active">Our Team <span>→</span></a></li>
+      <li><a href="gallery.html" class="mobile-nav-link">Gallery <span>→</span></a></li>
+      <li><a href="contact.html" class="mobile-nav-link">Contact <span>→</span></a></li>
+      <li><a href="booking.html#my-appointments-section" class="mobile-nav-link">My Saved Visits <span>→</span></a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="booking.html" class="btn btn-primary" style="width:100%;">Book an Appointment</a>
+      <p style="font-size:0.8rem; color:var(--text-secondary); text-align:center;">
+        5555 N Lamar Blvd # C119, Austin, TX 78751 · <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a>
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header-inner">
+          <span class="eyebrow">Personal Care &amp; Craft</span>
+          <h1 class="page-title">Our Team</h1>
+          <p class="page-lead">
+            Warm, attentive professionals dedicated to making every visit comfortable and every result feel uniquely yours.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM PROFILES -->
+    <section class="section bg-primary">
+      <div class="container">
+        <div class="demo-notice-bar">
+          <span>ⓘ</span>
+          <span>
+            <strong>Provisional Sample Profiles:</strong> These profiles are illustrative demo representations based on publicly mentioned names. They do not claim official verified biographies, certifications, or schedules.
+          </span>
+        </div>
+
+        <div class="team-grid">
+          <!-- 1. Mickey -->
+          <article class="team-card">
+            <div class="team-portrait">
+              <span class="sample-tag">Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=85" alt="Mickey — Hair Stylist (Sample Profile)">
+            </div>
+            <div class="team-body">
+              <span class="team-role">Hair Stylist · Demo Role</span>
+              <h2 class="team-name">Mickey</h2>
+              <p class="team-bio">
+                Mickey focuses on creating relaxed, wearable haircuts and dimensional color that complement each guest's daily routine. Every appointment begins with an unhurried conversation so you feel confident in your look.
+              </p>
+              <div class="specialty-pills">
+                <span class="specialty-pill">Women's &amp; Men's Haircuts</span>
+                <span class="specialty-pill">Full Color &amp; Highlights</span>
+                <span class="specialty-pill">Olaplex &amp; Conditioning</span>
+              </div>
+              <a href="booking.html?stylist=mickey" class="btn btn-primary btn-sm" style="width:100%;">
+                Book with Mickey
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Lily -->
+          <article class="team-card">
+            <div class="team-portrait">
+              <span class="sample-tag">Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=85" alt="Lily — Nail Care Specialist (Sample Profile)">
+            </div>
+            <div class="team-body">
+              <span class="team-role">Nail Care Specialist · Demo Role</span>
+              <h2 class="team-name">Lily</h2>
+              <p class="team-bio">
+                Lily brings a gentle, detail-oriented touch to manicures, classic pedicures, long-wear gel pedicures, and eyebrow waxing. Guests appreciate her calm pace and clean, lasting finishes.
+              </p>
+              <div class="specialty-pills">
+                <span class="specialty-pill">Manicure</span>
+                <span class="specialty-pill">Pedicure</span>
+                <span class="specialty-pill">Gel Pedicure</span>
+                <span class="specialty-pill">Eyebrow Waxing</span>
+              </div>
+              <a href="booking.html?stylist=lily" class="btn btn-primary btn-sm" style="width:100%;">
+                Book with Lily
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Vivian -->
+          <article class="team-card">
+            <div class="team-portrait">
+              <span class="sample-tag">Sample Profile</span>
+              <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=85" alt="Vivian — Hair Stylist (Sample Profile)">
+            </div>
+            <div class="team-body">
+              <span class="team-role">Hair Stylist · Demo Role</span>
+              <h2 class="team-name">Vivian</h2>
+              <p class="team-bio">
+                Vivian is dedicated to thoughtful hair consultations, tailored trims, smooth blowouts, and seamless root touch-ups. Her priority is helping every client leave the chair feeling cared for and refreshed.
+              </p>
+              <div class="specialty-pills">
+                <span class="specialty-pill">Haircuts &amp; Trims</span>
+                <span class="specialty-pill">Blowout &amp; Styling</span>
+                <span class="specialty-pill">Root Touch-Up</span>
+                <span class="specialty-pill">Hair Repair</span>
+              </div>
+              <a href="booking.html?stylist=vivian" class="btn btn-primary btn-sm" style="width:100%;">
+                Book with Vivian
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL CARE PROMISE -->
+    <section class="section bg-secondary">
+      <div class="container">
+        <div class="intro-grid">
+          <div>
+            <span class="eyebrow">Not Sure Who to Choose?</span>
+            <h2 class="section-title">Select <em>"Any Available Professional"</em> When Booking</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.75rem;">
+              When you choose your service in our interactive booking flow, we automatically filter to show the relevant professionals for hair or nail care—or you can let us match you with the first available specialist.
+            </p>
+            <a href="booking.html" class="btn btn-primary">Start Your Booking</a>
+          </div>
+          <div style="background-color: var(--bg-white); border: 1px solid var(--border); padding: 2.5rem;">
+            <span class="eyebrow">Neighborhood Hospitality</span>
+            <h3 style="font-size: 1.75rem; margin-bottom: 0.85rem;">Walk-Ins &amp; Questions Welcome</h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Prefer to talk through your hair or nail goals over the phone first? Give us a call or stop by our North Lamar location.
+            </p>
+            <div style="padding-top: 1rem; border-top: 1px solid var(--border); display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; align-items:center;">
+              <div>
+                <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-secondary); display:block;">Direct Phone</span>
+                <a href="tel:+15124510127" style="font-family:var(--font-heading); font-size:1.5rem; color:var(--text-primary);">+1 512-451-0127</a>
+              </div>
+              <a href="contact.html" class="link-arrow">Location &amp; Hours →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>EXPO SALON</h3>
+          <p>
+            A welcoming neighborhood beauty salon in North Austin offering thoughtful hair, nail, and waxing care.
+          </p>
+          <p style="margin-bottom:0.35rem;"><strong style="color:var(--bg-primary);">Address:</strong><br>5555 N Lamar Blvd # C119,<br>Austin, TX 78751, USA</p>
+          <p><strong style="color:var(--bg-primary);">Phone:</strong> <a href="tel:+15124510127" style="color:var(--accent);">+1 512-451-0127</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="gallery.html">Visual Gallery</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html?category=haircuts-styling">Haircuts &amp; Styling</a></li>
+            <li><a href="services.html?category=hair-coloring">Hair Coloring</a></li>
+            <li><a href="services.html?category=hair-treatments">Hair Treatments</a></li>
+            <li><a href="services.html?category=nail-services">Manicure &amp; Pedicure</a></li>
+            <li><a href="services.html?category=waxing-grooming">Eyebrow Waxing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Demo Hours &amp; Social</h4>
+          <ul class="footer-links">
+            <li>Mon – Fri: 10:00 AM – 6:00 PM</li>
+            <li>Saturday: 10:00 AM – 4:00 PM</li>
+            <li>Sunday: Closed</li>
+            <li style="font-size:0.74rem; color:rgba(248,246,241,0.45); margin-top:0.25rem;">*Hours &amp; prices are illustrative demo information</li>
+            <li style="margin-top:0.65rem;">
+              <a href="#facebook-placeholder" onclick="event.preventDefault(); showToast('Facebook page placeholder for Expo Salon presentation demo.');" style="color:var(--accent);">
+                Facebook — Expo Salon ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Expo Salon · 5555 N Lamar Blvd # C119, Austin, TX 78751. Client Presentation Demo.</span>
+        <span>Illustrative service prices, team profiles &amp; schedules for demonstration purposes only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
