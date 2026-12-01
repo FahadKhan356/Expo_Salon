@@ -5,6 +5,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   initStickyHeader();
   initMobileNavigation();
+  initHeroCarousel();
   updateHeaderAppointmentBadge();
   initContactFormIfPresent();
   initServicesFilterIfPresent();
@@ -13,6 +14,93 @@ document.addEventListener("DOMContentLoaded", () => {
     updateHeaderAppointmentBadge();
   });
 });
+
+/* ── HERO PHOTO CAROUSEL ── */
+function initHeroCarousel() {
+  const carousel = document.getElementById("heroCarousel");
+  const track = document.getElementById("heroCarouselTrack");
+  if (!carousel || !track) return;
+
+  const slides = track.querySelectorAll(".hero-carousel-slide");
+  const dots = carousel.querySelectorAll(".hero-carousel-dot");
+  const prevBtn = document.getElementById("heroPrevBtn");
+  const nextBtn = document.getElementById("heroNextBtn");
+  if (!slides.length) return;
+
+  let currentIndex = 0;
+  let autoTimer = null;
+  let touchStartX = 0;
+
+  function goToSlide(index) {
+    currentIndex = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    autoTimer = setInterval(() => goToSlide(currentIndex + 1), 4500);
+  }
+
+  function stopAutoPlay() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      goToSlide(currentIndex - 1);
+      startAutoPlay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      goToSlide(currentIndex + 1);
+      startAutoPlay();
+    });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = parseInt(dot.dataset.slide, 10);
+      if (!Number.isNaN(idx)) {
+        goToSlide(idx);
+        startAutoPlay();
+      }
+    });
+  });
+
+  carousel.addEventListener("mouseenter", stopAutoPlay);
+  carousel.addEventListener("mouseleave", startAutoPlay);
+
+  carousel.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      stopAutoPlay();
+    },
+    { passive: true }
+  );
+
+  carousel.addEventListener(
+    "touchend",
+    (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        goToSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+      startAutoPlay();
+    },
+    { passive: true }
+  );
+
+  startAutoPlay();
+}
 
 /* ── STICKY HEADER ── */
 function initStickyHeader() {
@@ -97,7 +185,7 @@ function showToast(message) {
   }, 3600);
 }
 
-/* ── SERVICES PAGE DYNAMIC RENDER & FILTERING ── */
+/* ── SERVICES PAGE DYNAMIC RENDER & FILTERING (GROUPED BY SUBCATEGORY) ── */
 function initServicesFilterIfPresent() {
   const container = document.getElementById("servicesPageContainer");
   const filterBar = document.getElementById("servicesFilterBar");
@@ -116,34 +204,55 @@ function initServicesFilterIfPresent() {
     container.innerHTML = categoriesToRender
       .map((cat) => {
         const items = EXPO_DATA.services.filter((s) => s.categoryId === cat.id);
-        const cardsHtml = items
-          .map((svc) => {
-            const isHighlighted = highlightService && svc.id.includes(highlightService);
+        const subNames = [...new Set(items.map((s) => s.subcategory))];
+
+        const subgroupsHtml = subNames
+          .map((subName) => {
+            const subItems = items.filter((s) => s.subcategory === subName);
+            const cardsHtml = subItems
+              .map((svc) => {
+                const isHighlighted = highlightService && svc.id.includes(highlightService);
+                const priceDisplay = svc.priceLabel || `$${svc.price}`;
+                const durDisplay = typeof formatDuration === "function" ? formatDuration(svc.duration) : `${svc.duration} min`;
+                return `
+                  <article class="service-item-card" id="service-${svc.id}" style="${isHighlighted ? "border-color: var(--text-primary); background-color: var(--bg-secondary);" : ""}">
+                    <div class="service-item-top">
+                      <div>
+                        <h4 class="service-item-name">${svc.name}</h4>
+                        <p class="service-item-desc">${svc.description}</p>
+                      </div>
+                      <div class="service-item-price-box">
+                        <span class="service-item-price" style="${svc.priceVaries ? "font-size:1.15rem; color:var(--accent);" : ""}">${priceDisplay}</span>
+                        ${svc.isStartingPrice ? `<span class="service-item-demo-lbl">Starting Price</span>` : ""}
+                      </div>
+                    </div>
+                    <div class="service-item-bottom">
+                      <span class="service-item-duration">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <circle cx="12" cy="12" r="9"></circle>
+                          <path d="M12 7v5l3 2"></path>
+                        </svg>
+                        Duration: ${durDisplay}
+                      </span>
+                      <a href="booking.html?service=${encodeURIComponent(svc.id)}" class="btn btn-primary btn-sm">
+                        Book This Service
+                      </a>
+                    </div>
+                  </article>
+                `;
+              })
+              .join("");
+
             return `
-              <article class="service-item-card" id="service-${svc.id}" style="${isHighlighted ? "border-color: var(--text-primary); background-color: var(--bg-secondary);" : ""}">
-                <div class="service-item-top">
-                  <div>
-                    <h3 class="service-item-name">${svc.name}</h3>
-                    <p class="service-item-desc">${svc.description}</p>
-                  </div>
-                  <div class="service-item-price-box">
-                    <span class="service-item-price">$${svc.price}</span>
-                    <span class="service-item-demo-lbl">Demo Price</span>
-                  </div>
+              <div style="margin-bottom: 2.25rem;">
+                <h3 style="font-family:var(--font-body); font-size:0.82rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                  <span>${subName}</span>
+                  <span style="color:var(--text-secondary); font-weight:400;">(${subItems.length})</span>
+                </h3>
+                <div class="service-items-grid">
+                  ${cardsHtml}
                 </div>
-                <div class="service-item-bottom">
-                  <span class="service-item-duration">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                      <circle cx="12" cy="12" r="9"></circle>
-                      <path d="M12 7v5l3 2"></path>
-                    </svg>
-                    ${svc.duration} min (Illustrative)
-                  </span>
-                  <a href="booking.html?service=${encodeURIComponent(svc.id)}" class="btn btn-primary btn-sm">
-                    Book This Service
-                  </a>
-                </div>
-              </article>
+              </div>
             `;
           })
           .join("");
@@ -157,9 +266,7 @@ function initServicesFilterIfPresent() {
               </div>
               <p>${cat.tagline}</p>
             </div>
-            <div class="service-items-grid">
-              ${cardsHtml}
-            </div>
+            ${subgroupsHtml}
           </section>
         `;
       })
@@ -188,7 +295,7 @@ function initServicesFilterIfPresent() {
   renderServicesList(validInitial);
 }
 
-/* ── CONTACT FORM VALIDATION & SIMULATED SUBMISSION ── */
+/* ── CONTACT FORM VALIDATION & SUBMISSION ── */
 function initContactFormIfPresent() {
   const form = document.getElementById("expoContactForm");
   if (!form) return;
@@ -253,7 +360,7 @@ function initContactFormIfPresent() {
       const guestSpan = document.getElementById("contactSuccessName");
       if (guestSpan) guestSpan.textContent = nameVal;
     }
-    showToast("Demo inquiry received. Thank you for reaching out!");
+    showToast("Message received! Thank you for contacting Expo Salon.");
   });
 
   const resetBtn = document.getElementById("resetContactFormBtn");
